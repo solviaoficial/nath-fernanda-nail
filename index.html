@@ -36,6 +36,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .btl__body{display:flex;align-items:center;gap:.6rem;padding:0 1.5rem 0 1.3rem;position:relative}
 .btl__body::before{content:"";position:absolute;inset:0;background:var(--fill);transform:scaleX(0);transform-origin:left;transition:transform .55s cubic-bezier(.7,0,.2,1);z-index:-1}
 .btl__body::after{content:"";position:absolute;left:14px;top:9px;width:38px;height:7px;border-radius:7px;background:rgba(255,255,255,.7)}
+.btl{white-space:nowrap}
+@media (max-width:380px){.btl{letter-spacing:.1em;font-size:.76rem}.btl__body{padding:0 1.1rem 0 1rem}.btl__cap{width:44px}}
 .btl svg{width:18px;height:18px;flex:none}
 .btl:active{transform:scale(.97)}
 .btl:hover .btl__body,.btl.go .btl__body{color:#fff}
@@ -79,9 +81,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero p{margin:.9rem 0 1.4rem;font-size:.98rem;max-width:34ch;opacity:.88}
 .hero .btl{color:var(--cocoa)}
 .hero__kick{display:inline-block;color:#fff;background:rgba(46,30,25,.72);padding:.45rem .8rem;border-radius:99px;letter-spacing:.22em;font-size:.62rem}
-.seal{position:absolute;z-index:3;right:5vw;bottom:calc(46vh + 10px);width:92px;height:92px;border-radius:50%;background:var(--cream);color:var(--cocoa);display:grid;place-items:center;text-align:center;transform:rotate(-10deg);box-shadow:0 16px 30px -16px rgba(0,0,0,.6)}
-.seal b{display:block;font-family:var(--disp);font-weight:400;font-size:2.1rem;line-height:.9}
-.seal small{font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;line-height:1.3;display:block}
+.hero__row{display:flex;align-items:center;gap:14px}
+.seal{position:relative;flex:none;width:76px;height:76px;border-radius:50%;background:var(--cream);color:var(--cocoa);display:grid;place-items:center;text-align:center;transform:rotate(-10deg);box-shadow:0 12px 24px -14px rgba(0,0,0,.6)}
+.seal b{display:block;font-family:var(--disp);font-weight:400;font-size:1.6rem;line-height:.9}
+.seal small{font-size:.42rem;letter-spacing:.12em;text-transform:uppercase;line-height:1.3;display:block}
 .seal::before{content:"";position:absolute;inset:6px;border-radius:50%;border:1px dashed var(--gold)}
 
 /* ================= PAIN QUOTE ================= */
@@ -208,7 +211,6 @@ footer .mono{color:var(--cream);margin-bottom:1rem}
  .hero h1 .sc{color:var(--rose2)}
  .hero p{opacity:1;color:var(--muted)}
  .hero .btl{background:var(--cocoa);color:var(--cream)}
- .seal{right:40%;bottom:12vh}
  .hero h1{font-size:4.6rem}
  .hero__kick{background:var(--cocoa)}
  .nav{color:var(--cocoa)}
@@ -248,12 +250,11 @@ footer .mono{color:var(--cream);margin-bottom:1rem}
 <main id="topo">
 <section class="hero">
   <div class="hero__ph"><img src="nf-nath-gel.webp" alt="Nath Fernanda segurando um pote de gel no estúdio" fetchpriority="high"></div>
-  <div class="seal" aria-hidden="true"><div><b>30</b><small>dias de<br>unha linda</small></div></div>
   <div class="hero__txt pad">
     <span class="kick hero__kick">Vila Adyana · São José dos Campos</span>
     <h1 style="margin-top:.7rem">Unhas impecáveis<span class="sc">por semanas.</span></h1>
     <p>Esmaltação em gel com cuticulagem russa. Mais durabilidade, menos manutenção.</p>
-    <a class="btl" href="#agendar"><span class="btl__cap"></span><span class="btl__body">Quero agendar</span></a>
+    <div class="hero__row"><a class="btl" href="#agendar"><span class="btl__cap"></span><span class="btl__body">Quero agendar</span></a><div class="seal" aria-hidden="true"><div><b>30</b><small>dias de<br>unha linda</small></div></div></div>
   </div>
 </section>
 
@@ -442,7 +443,7 @@ ScrollTrigger.config({ignoreMobileResize:true});
 
 /* ---------- intro: name is written, the nail-shaped window opens into the hero ---------- */
 document.documentElement.style.overflow='hidden';
-gsap.set('.hero__txt > *, .seal',{y:30,opacity:0});
+gsap.set('.hero__txt > *',{y:30,opacity:0});gsap.set('.seal',{scale:0,rotate:-10});
 const desk=innerWidth>=900;
 const tl=gsap.timeline({paused:true,defaults:{ease:'power3.inOut'},onComplete:()=>{intro.remove();document.documentElement.style.overflow=''}});
 tl.to('#iname',{clipPath:'inset(0 0% 0 0)',duration:1.1,ease:'power2.inOut'})
@@ -452,7 +453,7 @@ tl.to('#iname',{clipPath:'inset(0 0% 0 0)',duration:1.1,ease:'power2.inOut'})
   .to('.intro__name',{opacity:0,y:-20,duration:.5},'<')
   .to(intro,{backgroundColor:'rgba(245,235,228,0)',duration:.4},'-=.45')
   .to('.hero__txt > *',{y:0,opacity:1,stagger:.08,duration:.7,ease:'power3.out'},'-=.35')
-  .to('.seal',{y:0,opacity:1,rotate:-10,duration:.6,ease:'back.out(2)'},'-=.5')
+  .to('.seal',{scale:1,duration:.6,ease:'back.out(2)'},'-=.3')
   .set(intro,{opacity:0});
 const start=()=>setTimeout(()=>tl.play(),150);
 const hi=$('.intro__win img');
