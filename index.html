@@ -51,9 +51,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ================= INTRO ================= */
 .intro{position:fixed;inset:0;z-index:200;background:var(--cream);display:grid;place-items:center;overflow:hidden}
-.intro__win{position:absolute;inset:0;clip-path:inset(31% 31% 31% 31% round 999px 999px 160px 160px)}
-.intro__win img{object-position:50% 20%}
-.intro__name{position:relative;text-align:center;color:var(--cocoa);margin-top:62vh}
+.intro__win{position:absolute;inset:0;clip-path:inset(24% 21% 31% 21% round 999px 999px 120px 120px)}
+.intro__win img{object-position:50% 20%;transform:scale(.5);transform-origin:50% 50%}
+.intro__name{position:relative;text-align:center;color:var(--cocoa);margin-top:64vh}
 .intro__name b{display:block;font-family:var(--script);font-weight:400;font-size:clamp(3rem,13vw,5rem);line-height:1;clip-path:inset(0 100% 0 0)}
 .intro__name small{display:block;font-size:.62rem;letter-spacing:.45em;text-transform:uppercase;color:var(--rose2);margin-top:.4rem;opacity:0}
 .no-js .intro{display:none}
@@ -72,12 +72,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero{position:relative;height:100vh;height:100svh;min-height:560px;color:#fff;overflow:hidden;background:var(--cocoa)}
 .hero__ph{position:absolute;inset:0}
 .hero__ph img{object-position:50% 22%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(59,38,32,.45) 0%,rgba(59,38,32,0) 22%,rgba(59,38,32,0) 42%,rgba(46,30,25,.92) 82%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(59,38,32,.45) 0%,rgba(59,38,32,0) 22%,rgba(59,38,32,0) 36%,rgba(46,30,25,.78) 58%,rgba(46,30,25,.95) 85%)}
 .hero__txt{position:absolute;left:0;right:0;bottom:0;z-index:2;padding-bottom:max(34px,env(safe-area-inset-bottom))}
 .hero h1{font-family:var(--disp);font-weight:400;font-size:clamp(2.55rem,11.5vw,5.4rem);line-height:.98;letter-spacing:-.01em}
 .hero h1 .sc{display:block;color:#F4C9C4;font-size:1.18em;line-height:.95;margin-top:.05em}
 .hero p{margin:.9rem 0 1.4rem;font-size:.98rem;max-width:34ch;opacity:.88}
 .hero .btl{color:var(--cocoa)}
+.hero__kick{display:inline-block;color:#fff;background:rgba(46,30,25,.72);padding:.45rem .8rem;border-radius:99px;letter-spacing:.22em;font-size:.62rem}
 .seal{position:absolute;z-index:3;right:5vw;bottom:calc(46vh + 10px);width:92px;height:92px;border-radius:50%;background:var(--cream);color:var(--cocoa);display:grid;place-items:center;text-align:center;transform:rotate(-10deg);box-shadow:0 16px 30px -16px rgba(0,0,0,.6)}
 .seal b{display:block;font-family:var(--disp);font-weight:400;font-size:2.1rem;line-height:.9}
 .seal small{font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;line-height:1.3;display:block}
@@ -209,6 +210,7 @@ footer .mono{color:var(--cream);margin-bottom:1rem}
  .hero .btl{background:var(--cocoa);color:var(--cream)}
  .seal{right:40%;bottom:12vh}
  .hero h1{font-size:4.6rem}
+ .hero__kick{background:var(--cocoa)}
  .nav{color:var(--cocoa)}
  .pain q{max-width:22ch}
  .step__in{inset:4vh 6vw;border-radius:28px;overflow:hidden}
@@ -248,7 +250,7 @@ footer .mono{color:var(--cream);margin-bottom:1rem}
   <div class="hero__ph"><img src="nf-nath-gel.webp" alt="Nath Fernanda segurando um pote de gel no estúdio" fetchpriority="high"></div>
   <div class="seal" aria-hidden="true"><div><b>30</b><small>dias de<br>unha linda</small></div></div>
   <div class="hero__txt pad">
-    <span class="kick" style="color:inherit;opacity:.8">Vila Adyana · São José dos Campos</span>
+    <span class="kick hero__kick">Vila Adyana · São José dos Campos</span>
     <h1 style="margin-top:.7rem">Unhas impecáveis<span class="sc">por semanas.</span></h1>
     <p>Esmaltação em gel com cuticulagem russa. Mais durabilidade, menos manutenção.</p>
     <a class="btl" href="#agendar"><span class="btl__cap"></span><span class="btl__body">Quero agendar</span></a>
@@ -357,8 +359,6 @@ footer .mono{color:var(--cream);margin-bottom:1rem}
       <h2 class="h2">Reserve o seu<br><span class="sc">momento.</span></h2>
       <div class="q"><div class="q__t">O que vamos fazer?</div><div class="chips" data-g="s">
         <button class="chip on" style="--c:#D9A5A0"><i></i>Esmaltação em gel</button><button class="chip" style="--c:#F1E2DC"><i></i>Alongamento</button><button class="chip" style="--c:#9C7A68"><i></i>Manutenção</button><button class="chip" style="--c:#C9A45C"><i></i>Cuticulagem russa</button><button class="chip" style="--c:#EADBD0"><i></i>Remoção de gel</button></div></div>
-      <div class="q"><div class="q__t">Vibe da cor</div><div class="chips" data-g="c">
-        <button class="chip on" style="--c:#9C7A68"><i></i>Nude</button><button class="chip" style="--c:#7D1F2E"><i></i>Escura</button><button class="chip" style="--c:#9C1027"><i></i>Vermelha</button><button class="chip" style="--c:#D61C8F"><i></i>Colorida</button><button class="chip" style="--c:linear-gradient(180deg,#F3DCD7 55%,#C2185B 55%)"><i></i>Decorada</button><button class="chip" style="--c:#fff"><i></i>Me ajuda a escolher</button></div></div>
       <div class="q"><div class="q__t">Melhor período</div><div class="chips" data-g="p">
         <button class="chip on" style="--c:#F6D8A8"><i></i>Manhã</button><button class="chip" style="--c:#E7A98B"><i></i>Tarde</button><button class="chip" style="--c:#5A3B31"><i></i>Fim do dia</button></div></div>
       <div class="q"><div class="q__t">Seu nome</div><input class="field" id="nome" placeholder="Como posso te chamar?" autocomplete="given-name"></div>
@@ -411,11 +411,11 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- WhatsApp builder ---------- */
-const S={s:'Esmaltação em gel',c:'Nude',p:'Manhã'};
+const S={s:'Esmaltação em gel',p:'Manhã'};
 $$('.chips').forEach(g=>g.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;g.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));S[g.dataset.g]=c.textContent.trim();render()}));
 $('#nome').addEventListener('input',render);
 function render(){const n=$('#nome').value.trim();
- const m=`Oi, Nath! 💅${n?' Aqui é a '+n+'.':''} Vi seu site e quero agendar.\n\n• Serviço: ${S.s}\n• Cor: ${S.c}\n• Período: ${S.p}\n\nQuais horários você tem?`;
+ const m=`Oi, Nath! 💅${n?' Aqui é a '+n+'.':''} Vi seu site e quero agendar.\n\n• Serviço: ${S.s}\n• Período: ${S.p}\n\nQuais horários você tem?`;
  $('#msg').textContent=m;$('#send').href='https://wa.me/5512981511829?text='+encodeURIComponent(m)}
 render();
 $$('.btl').forEach(b=>b.addEventListener('touchstart',()=>{b.classList.add('go');setTimeout(()=>b.classList.remove('go'),700)},{passive:true}));
@@ -447,7 +447,8 @@ const desk=innerWidth>=900;
 const tl=gsap.timeline({paused:true,defaults:{ease:'power3.inOut'},onComplete:()=>{intro.remove();document.documentElement.style.overflow=''}});
 tl.to('#iname',{clipPath:'inset(0 0% 0 0)',duration:1.1,ease:'power2.inOut'})
   .to('#isub',{opacity:1,duration:.5},'-=.3')
-  .to('#win',{clipPath:desk?'inset(0% 0% 0% 54% round 0px 0px 0px 0px)':'inset(0% 0% 0% 0% round 0px 0px 0px 0px)',duration:1.1},'+=.25')
+  .fromTo('#win',{clipPath:'inset(24% 21% 31% 21% round 999px 999px 120px 120px)'},{clipPath:desk?'inset(0% 0% 0% 54% round 0px 0px 0px 0px)':'inset(0% 0% 0% 0% round 0px 0px 0px 0px)',duration:1.1,immediateRender:false},'+=.25')
+  .to('.intro__win img',{scale:1,duration:1.1},'<')
   .to('.intro__name',{opacity:0,y:-20,duration:.5},'<')
   .to(intro,{backgroundColor:'rgba(245,235,228,0)',duration:.4},'-=.45')
   .to('.hero__txt > *',{y:0,opacity:1,stagger:.08,duration:.7,ease:'power3.out'},'-=.35')
